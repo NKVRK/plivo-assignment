@@ -5,6 +5,12 @@ Built with **Tailwind CSS**, **Lucide Icons**, and **vanilla JavaScript**, this 
 
 ---
 
+## 🌍 Live Demo
+
+Check out the live app here: [AI Text Analyzer Frontend]([https://your-frontend-url.com](https://plivo-assignment-green.vercel.app/))
+
+
+---
 ## 🚀 Features
 
 ✅ **Two AI Tasks**
