@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Text Analyzer — Sentiment & Summary</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ Configure Tailwind to use class-based dark mode -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        accent: "#22d3ee",
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+    <script defer src="script.js"></script>
+
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Loader Animation */
+        #loader {
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #2563eb;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200 min-h-screen flex items-center justify-center px-4 transition-colors duration-300">
+    <div class="w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 space-y-6">
+        <!-- Header -->
+        <div class="flex items-center justify-center space-x-2">
+            <i data-lucide="bot" class="text-primary w-6 h-6"></i>
+            <h1 class="text-2xl font-bold text-primary text-center">
+                AI Text Analyzer
+            </h1>
+        </div>
+        <p class="text-center text-gray-500 dark:text-gray-400">
+            Analyze your text's sentiment or summarize it intelligently.
+        </p>
+
+        <!-- Task Selector -->
+        <div class="flex justify-center space-x-4 mt-4">
+            <button id="sentiment-btn"
+                class="task-btn bg-primary text-white px-4 py-2 rounded-lg font-medium shadow hover:opacity-90 active:scale-95 transition">
+                <i data-lucide="smile" class="inline-block w-4 h-4 mr-1"></i>
+                Sentiment
+            </button>
+            <button id="summary-btn"
+                class="task-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:opacity-90 active:scale-95 transition">
+                <i data-lucide="file-text" class="inline-block w-4 h-4 mr-1"></i>
+                Summary
+            </button>
+        </div>
+
+        <!-- Input Form -->
+        <form id="analysis-form" class="space-y-4 mt-6">
+            <textarea id="text-input" rows="5" placeholder="Enter your text here..."
+                class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 focus:ring-2 focus:ring-primary outline-none resize-none transition"></textarea>
+
+            <button type="submit" id="submit-button"
+                class="w-full bg-primary text-white font-semibold py-2 rounded-lg shadow hover:bg-blue-700 transition">
+                Analyze
+            </button>
+        </form>
+
+        <!-- Loader -->
+        <div id="loader-container" class="hidden flex justify-center mt-4">
+            <div id="loader"></div>
+        </div>
+
+        <!-- Results -->
+        <div id="results-container" class="hidden bg-gray-100 dark:bg-gray-700 rounded-lg p-4 mt-6 fade-in">
+            <div class="flex items-center space-x-2 mb-2">
+                <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                <h2 class="text-lg font-semibold">Result</h2>
+            </div>
+            <div id="result-output" class="space-y-2 text-sm text-gray-800 dark:text-gray-100 text-left"></div>
+        </div>
+
+
+        <!-- Error -->
+        <div id="error-container"
+            class="hidden bg-red-100 text-red-700 rounded-lg p-3 mt-4 text-sm font-medium fade-in"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle"
+        class="fixed bottom-4 right-4 bg-gray-200 dark:bg-gray-700 rounded-full p-3 shadow hover:opacity-80 transition"
+        title="Toggle theme">
+        <i data-lucide="moon" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
